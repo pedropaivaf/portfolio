@@ -1,0 +1,453 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { cases, otherProjects } from '../data/projects';
+import { wa } from '../data/site';
+
+// URLs otimizadas da galeria de cada caso, para o lightbox
+const galleries = await Promise.all(
+  cases.map(async (c) => {
+    const imgs = c.gallery && c.gallery.length ? c.gallery : [c.image];
+    const out = await Promise.all(imgs.map((img) => getImage({ src: img, width: 1600 })));
+    return out.map((o) => o.src);
+  }),
+);
+---
+
+<section id="resolvo" class="section cases">
+  <div class="container-page">
+    <header class="section-head">
+      <h2 class="t-h2">Problemas que eu já resolvi</h2>
+      <p class="t-lead">
+        Cada um começou com alguém cansado de fazer a mesma coisa todo dia. Se o seu caso parece com algum
+        destes, é um bom sinal.
+      </p>
+    </header>
+
+    <div class="cases-layout" data-cases>
+      <!-- Tela fixa no desktop: troca conforme o caso lido -->
+      <div class="stage">
+        <div class="stage-frame">
+          {cases.map((c, i) => (
+            <button
+              type="button"
+              tabindex={i === 0 ? 0 : -1}
+              aria-hidden={i === 0 ? undefined : 'true'}
+              aria-label={`Ampliar as telas do ${c.name}`}
+              class:list={['stage-shot', i === 0 && 'is-active']}
+              data-shot={i}
+              data-gallery={JSON.stringify(galleries[i])}
+              data-name={c.name}
+            >
+              <Image
+                src={c.image}
+                alt=""
+                widths={[700, 1100]}
+                sizes="(min-width: 1000px) 560px, 100vw"
+                class:list={['stage-img', c.imageFit === 'contain' && 'is-contain']}
+              />
+            </button>
+          ))}
+        </div>
+        <div class="stage-meta">
+          <span class="stage-count"><span data-stage-index>1</span> de {cases.length}</span>
+          <span class="stage-bar"><span data-stage-bar></span></span>
+          <span class="stage-hint" aria-hidden="true">
+            <Icon name="lucide:maximize-2" width="14" height="14" />
+            Clique para ampliar
+          </span>
+        </div>
+      </div>
+
+      <ol class="case-list">
+        {cases.map((c, i) => (
+          <li class="case" data-case={i}>
+            <button
+              type="button"
+              class="case-shot"
+              data-open-gallery={JSON.stringify(galleries[i])}
+              data-name={c.name}
+              aria-label={`Ver telas do ${c.name}`}
+            >
+              <Image src={c.image} alt="" widths={[700]} sizes="100vw" class="case-shot-img" />
+            </button>
+
+            <p class="case-audience">{c.audience}</p>
+            <h3 class="t-h3 case-pain">“{c.pain}”</h3>
+
+            <dl class="case-steps">
+              <div>
+                <dt>Antes</dt>
+                <dd>{c.before}</dd>
+              </div>
+              <div>
+                <dt>Agora</dt>
+                <dd>{c.after}</dd>
+              </div>
+              {c.result && (
+                <div class="case-result">
+                  <dt>Resultado</dt>
+                  <dd>{c.result}</dd>
+                </div>
+              )}
+            </dl>
+
+            <ul class="case-facts">
+              {c.facts.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+
+            <div class="case-actions">
+              <a href={wa(c.ctaMessage)} target="_blank" rel="noopener" class="btn btn-sm">
+                <Icon name="simple-icons:whatsapp" width="16" height="16" />
+                Tenho esse problema
+              </a>
+              {c.live && (
+                <a href={c.live} target="_blank" rel="noopener" class="link-arrow">
+                  Ver o {c.name}
+                  <Icon name="lucide:arrow-up-right" width="16" height="16" />
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <p class="cases-other">
+      Também fiz o{' '}
+      <a href={otherProjects[0].live} target="_blank" rel="noopener" class="link-arrow">{otherProjects[0].name}</a>,
+      um {otherProjects[0].desc}. Seu problema não está nessa lista? Sites, automações e aplicativos também
+      entram: <a href="#contato" class="link-arrow">me conta o seu</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .cases-layout {
+    display: grid;
+    gap: 3rem;
+  }
+
+  /* ---------- palco (só desktop) ---------- */
+  .stage {
+    display: none;
+  }
+
+  @media (min-width: 1000px) {
+    .cases-layout {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 6vw, 5.5rem);
+      align-items: start;
+    }
+
+    .stage {
+      display: grid;
+      gap: 1rem;
+      position: sticky;
+      top: calc(50vh - min(19vw, 15rem));
+    }
+
+    .case .case-shot {
+      display: none;
+    }
+  }
+
+  .stage-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-code);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .stage-shot {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: var(--bg-code);
+    cursor: zoom-in;
+    clip-path: inset(100% 0 0 0);
+    z-index: 0;
+  }
+
+  .stage-shot.is-prev {
+    clip-path: inset(0 0 0 0);
+    z-index: 1;
+  }
+
+  /* a tela nova sobe por cima da anterior, como uma página virando */
+  .stage-shot.is-active {
+    clip-path: inset(0 0 0 0);
+    z-index: 2;
+    transition: clip-path 900ms var(--ease-out);
+  }
+
+  .stage-shot.is-active .stage-img {
+    animation: settle 1100ms var(--ease-out) both;
+  }
+
+  @keyframes settle {
+    from {
+      transform: scale(1.06);
+    }
+  }
+
+  .stage-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    pointer-events: none;
+  }
+
+  .stage-img.is-contain {
+    object-fit: contain;
+  }
+
+  .stage-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-count {
+    white-space: nowrap;
+  }
+
+  .stage-bar {
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stage-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform-origin: left;
+    transform: scaleX(0.25);
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .stage-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  /* ---------- lista de casos ---------- */
+  .case-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .case {
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .case:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  @media (min-width: 1000px) {
+    .case {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 4rem;
+    }
+
+    .case:first-child {
+      padding-top: 4rem;
+    }
+
+    /* o texto do caso fora de foco fica mais leve */
+    .case {
+      opacity: 0.35;
+      transition: opacity 600ms var(--ease-out);
+    }
+
+    .case.is-current {
+      opacity: 1;
+    }
+  }
+
+  .case-shot {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--bg-code);
+    margin-bottom: 1.5rem;
+    cursor: zoom-in;
+  }
+
+  .case-shot-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .case-audience {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--brand);
+    margin-bottom: 0.6rem;
+  }
+
+  .case-pain {
+    max-width: 22em;
+  }
+
+  .case-steps {
+    display: grid;
+    gap: 1.1rem;
+    margin: 1.75rem 0 1.5rem;
+  }
+
+  .case-steps > div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 560px) {
+    .case-steps > div {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+
+  .case-steps dt {
+    font-weight: 650;
+  }
+
+  .case-steps dd {
+    margin: 0;
+    color: var(--muted);
+    max-width: 34em;
+  }
+
+  .case-result dd {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .case-facts {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .case-facts li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .case-facts li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand);
+    transform: translateY(-2px);
+    flex-shrink: 0;
+  }
+
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .cases-other {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    max-width: 52em;
+  }
+
+  .cases-other a {
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cases]');
+  if (root) {
+    const shots = Array.from(root.querySelectorAll<HTMLElement>('[data-shot]'));
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-case]'));
+    const indexEl = root.querySelector<HTMLElement>('[data-stage-index]');
+    const bar = root.querySelector<HTMLElement>('[data-stage-bar]');
+    let current = 0;
+
+    const activate = (n: number) => {
+      items.forEach((el, i) => el.classList.toggle('is-current', i === n));
+      if (n === current) return;
+      shots.forEach((s) => s.classList.remove('is-prev'));
+      shots[current]?.classList.remove('is-active');
+      shots[current]?.classList.add('is-prev');
+      shots[n]?.classList.add('is-active');
+      shots.forEach((s, i) => {
+        s.tabIndex = i === n ? 0 : -1;
+        if (i === n) s.removeAttribute('aria-hidden');
+        else s.setAttribute('aria-hidden', 'true');
+      });
+      current = n;
+      if (indexEl) indexEl.textContent = String(n + 1);
+      if (bar) bar.style.transform = `scaleX(${(n + 1) / shots.length})`;
+    };
+
+    items[0]?.classList.add('is-current');
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) activate(Number((e.target as HTMLElement).dataset.case));
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+
+    const open = (btn: HTMLElement, srcAttr: string) => {
+      const srcs = JSON.parse(btn.getAttribute(srcAttr) || '[]') as string[];
+      const name = btn.dataset.name || '';
+      window.dispatchEvent(
+        new CustomEvent('lightbox:open', {
+          detail: { srcs, alts: srcs.map((_, i) => `${name}, tela ${i + 1} de ${srcs.length}`), start: 0 },
+        }),
+      );
+    };
+
+    shots.forEach((s) => s.addEventListener('click', () => open(s, 'data-gallery')));
+    root
+      .querySelectorAll<HTMLElement>('[data-open-gallery]')
+      .forEach((b) => b.addEventListener('click', () => open(b, 'data-open-gallery')));
+  }
+</script>

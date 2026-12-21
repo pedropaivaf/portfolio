@@ -11,9 +11,9 @@ type Dict = Record<string, string>;
 
 const pt: Dict = {
   // Document
-  'doc.title': 'Pedro Paiva Ferreira — Desenvolvedor Web & Soluções Full-Stack',
+  'doc.title': 'Pedro Paiva | Sistemas sob medida que tiram o trabalho repetitivo do seu negócio',
   'doc.description':
-    'Portfólio profissional de Pedro Paiva Ferreira — desenvolvimento de sistemas web sob medida, automações desktop, SaaS e landing pages de alta conversão.',
+    'Desenvolvedor em Juiz de Fora. Crio sistemas sob medida para automatizar tarefas, controlar o negócio e receber reservas e pagamentos. Orçamento sem compromisso pelo WhatsApp.',
 
   // Lang switcher
   'lang.switch': 'Mudar idioma',

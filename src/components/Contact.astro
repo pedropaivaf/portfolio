@@ -1,394 +1,255 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { EMAIL, WHATSAPP_NUMBER } from '../data/site';
 
-const options = [
-  {
-    id: 'site',
-    icon: 'lucide:globe',
-    title: 'Site ou Landing Page',
-    sub: 'Para apresentar minha empresa e atrair mais clientes',
-    msg: 'Ol%C3%A1%20Pedro%2C%20tenho%20interesse%20em%20criar%20um%20Site%20ou%20Landing%20Page',
-    active: true,
-  },
-  {
-    id: 'automacao',
-    icon: 'lucide:bot',
-    title: 'Automação & Robôs',
-    sub: 'Para eliminar tarefas repetitivas e economizar tempo',
-    msg: 'Ol%C3%A1%20Pedro%2C%20tenho%20interesse%20em%20Automatizar%20processos%20na%20minha%20empresa',
-  },
-  {
-    id: 'gestao',
-    icon: 'lucide:layout-dashboard',
-    title: 'Sistema de Gestão Interno',
-    sub: 'Para controlar clientes, estoque, caixa e operações',
-    msg: 'Ol%C3%A1%20Pedro%2C%20tenho%20interesse%20em%20desenvolver%20um%20Sistema%20de%20Gesta%C3%A7%C3%A3o',
-  },
-  {
-    id: 'ideia',
-    icon: 'lucide:lightbulb',
-    title: 'Ideia Nova / Do Zero',
-    sub: 'Para criar um aplicativo ou plataforma sob medida',
-    msg: 'Ol%C3%A1%20Pedro%2C%20tenho%20uma%20ideia%20nova%20e%20quero%20desenvolver%20um%20projeto%20sob%20medida',
-  },
-];
-
-const methods = [
-  {
-    icon: 'simple-icons:whatsapp',
-    label: 'WhatsApp (Resposta Rápida)',
-    value: '+55 32 98401-9757',
-    href: 'https://wa.me/5532984019757?text=Ol%C3%A1%20Pedro%2C%20tenho%20interesse%20em%20criar%20um%20Site%20ou%20Landing%20Page',
-    isPrimary: true,
-  },
-  {
-    icon: 'lucide:mail',
-    label: 'Email Profissional',
-    value: 'contato.pedropaivaf@outlook.com',
-    href: 'mailto:contato.pedropaivaf@outlook.com',
-  },
-  {
-    icon: 'lucide:linkedin',
-    label: 'LinkedIn',
-    value: 'pedropaivaf',
-    href: 'https://www.linkedin.com/in/pedropaivaf/',
-  },
-  {
-    icon: 'lucide:github',
-    label: 'GitHub',
-    value: 'pedropaivaf',
-    href: 'https://github.com/pedropaivaf',
-  },
+const needs = [
+  'Automatizar uma tarefa repetitiva',
+  'Sistema para controlar meu negócio',
+  'Agendamento ou reservas online',
+  'Site para a minha empresa',
+  'Ainda não sei, quero conversar',
 ];
 ---
 
-<section id="contato" class="section">
-  <div class="container-page">
-    <div class="contact-card reveal">
-      <div class="contact-head">
-        <span class="eyebrow" data-i18n="contact.eyebrow">Vamos conversar?</span>
-        <h2 class="h-section" data-i18n="contact.title">Pronto para tirar o seu projeto do papel?</h2>
-        <p class="contact-lead" data-i18n="contact.lead">
-          Seja para desenvolver um sistema novo do zero, automatizar processos na sua empresa ou criar uma landing page de alta conversão, estou pronto para te atender.
-        </p>
-      </div>
+<section id="contato" class="contact">
+  <div class="container-page contact-grid">
+    <header class="contact-head">
+      <h2 class="t-h2">Me conta o que está tomando o seu tempo.</h2>
+      <p class="contact-lead">
+        Escolha o que você precisa, escreva como faz hoje e a mensagem chega pronta no meu WhatsApp. Respondo em até
+        24 horas, sem compromisso.
+      </p>
+    </header>
 
-      <!-- Human-Centered Objective Cards Selector -->
-      <div class="project-selector-wrap">
-        <p class="selector-label">Qual o seu objetivo principal no momento?</p>
-        <div class="selector-grid" id="project-options">
-          {options.map((opt) => (
-            <button
-              type="button"
-              class:list={['target-card', opt.active && 'active']}
-              data-msg={opt.msg}
-            >
-              <div class="tc-header">
-                <span class="tc-icon">
-                  <Icon name={opt.icon} width="22" height="22" />
-                </span>
-                <span class="tc-radio" aria-hidden="true">
-                  <Icon name="lucide:check" width="14" height="14" class="tc-check" />
-                </span>
-              </div>
-              <div class="tc-body">
-                <strong class="tc-title">{opt.title}</strong>
-                <span class="tc-sub">{opt.sub}</span>
-              </div>
-            </button>
+    <form class="brief" data-brief data-number={WHATSAPP_NUMBER}>
+      <fieldset class="brief-needs">
+        <legend>O que você precisa?</legend>
+        <div class="pills">
+          {needs.map((n, i) => (
+            <label class="pill">
+              <input type="radio" name="need" value={n} checked={i === 0} />
+              <span>{n}</span>
+            </label>
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      <div class="contact-grid">
-        {methods.map((m) => (
-          <a
-            href={m.href}
-            target={m.href.startsWith('http') ? '_blank' : undefined}
-            rel="noopener"
-            class:list={['contact-item', m.isPrimary && 'is-primary']}
-            id={m.isPrimary ? 'primary-wa-link' : undefined}
-          >
-            <span class="contact-icon">
-              <Icon name={m.icon} width="20" height="20" />
-            </span>
-            <div class="contact-text">
-              <span class="contact-label">{m.label}</span>
-              <span class="contact-value">{m.value}</span>
-            </div>
-            <Icon name="lucide:arrow-up-right" width="18" height="18" class="contact-arrow" />
-          </a>
-        ))}
+      <label class="brief-field">
+        <span class="brief-label">Como você faz isso hoje? <span class="opt">(opcional)</span></span>
+        <textarea
+          name="today"
+          rows="3"
+          placeholder="Ex.: anoto as vendas num caderno e fecho o caixa na planilha no fim do dia."></textarea>
+      </label>
+
+      <div class="brief-send">
+        <button type="submit" class="btn btn-send">
+          <Icon name="simple-icons:whatsapp" width="18" height="18" />
+          Enviar no WhatsApp
+        </button>
+        <p class="brief-alt">
+          Prefere email? <a href={`mailto:${EMAIL}`} class="link-arrow">{EMAIL}</a>
+        </p>
       </div>
-    </div>
+    </form>
   </div>
 </section>
 
-<script>
-  const cards = document.querySelectorAll<HTMLButtonElement>('#project-options .target-card');
-  const waLink = document.querySelector<HTMLAnchorElement>('#primary-wa-link');
-
-  cards.forEach((card) => {
-    card.addEventListener('click', () => {
-      cards.forEach((c) => c.classList.remove('active'));
-      card.classList.add('active');
-      const msg = card.dataset.msg;
-      if (waLink && msg) {
-        waLink.href = `https://wa.me/5532984019757?text=${msg}`;
-      }
-    });
-  });
-</script>
-
 <style>
-  .section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
-
-  .contact-card {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 1.5rem;
-    padding: clamp(1.5rem, 5vw, 3.25rem);
-    position: relative;
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-  }
-
-  .contact-card::before {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 350px;
-    height: 350px;
-    background: radial-gradient(circle, var(--accent-glow), transparent 70%);
-    pointer-events: none;
-    filter: blur(40px);
-  }
-
-  .contact-head {
-    position: relative;
-    z-index: 1;
-    margin-bottom: 2rem;
-    max-width: 38rem;
-  }
-
-  .contact-head .h-section {
-    color: var(--text);
-    margin-top: 0.5rem;
-  }
-
-  .contact-lead {
-    color: var(--text-muted);
-    margin-top: 0.85rem;
-    font-size: 1.05rem;
-    line-height: 1.65;
-  }
-
-  .project-selector-wrap {
-    position: relative;
-    z-index: 1;
-    margin-bottom: 2.25rem;
-  }
-
-  .selector-label {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 1rem;
-    letter-spacing: -0.01em;
-  }
-
-  .selector-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-  }
-
-  @media (min-width: 640px) {
-    .selector-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .target-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    padding: 1.15rem 1.25rem;
-    border-radius: 0.9rem;
-    background: var(--bg-elev-hover);
-    border: 1.5px solid var(--border);
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.25s ease;
-  }
-
-  .tc-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .tc-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 0.55rem;
-    background: rgba(16, 185, 129, 0.1);
-    color: var(--accent);
-    transition: all 0.2s ease;
-  }
-
-  .tc-radio {
-    width: 22px;
-    height: 22px;
-    border-radius: 999px;
-    border: 1.5px solid var(--border-strong);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-  }
-
-  .tc-check {
-    opacity: 0;
-    transform: scale(0.5);
-    transition: all 0.2s ease;
-    color: #ffffff;
-  }
-
-  .tc-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .tc-title {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .tc-sub {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    line-height: 1.45;
-  }
-
-  .target-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  .target-card.active {
-    background: var(--option-active-bg);
-    border-color: var(--accent);
-    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.12);
-  }
-
-  .target-card.active .tc-radio {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .target-card.active .tc-check {
-    opacity: 1;
-    transform: scale(1);
+  /* faixa invertida: o único bloco escuro da página, para marcar o fim do caminho */
+  .contact {
+    background: var(--band);
+    color: var(--band-ink);
+    padding-block: clamp(4.5rem, 10vw, 8rem);
   }
 
   .contact-grid {
-    position: relative;
-    z-index: 1;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 3rem;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 960px) {
     .contact-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
     }
   }
 
-  .contact-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.1rem 1.25rem;
-    border-radius: 0.85rem;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    transition: all 0.2s ease;
-    text-decoration: none;
+  .contact-head {
+    display: grid;
+    gap: 1.25rem;
   }
 
-  .contact-item:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    background: var(--bg-elev-hover);
+  .contact-lead {
+    color: var(--band-muted);
+    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 30em;
   }
 
-  .contact-item.is-primary {
-    background: rgba(37, 211, 102, 0.1);
-    border-color: rgba(37, 211, 102, 0.35);
+  .brief {
+    display: grid;
+    gap: 2rem;
   }
 
-  .contact-item.is-primary:hover {
-    background: rgba(37, 211, 102, 0.18);
-    border-color: #25d366;
-  }
-
-  .contact-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 0.6rem;
-    background: rgba(16, 185, 129, 0.1);
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .contact-item.is-primary .contact-icon {
-    background: rgba(37, 211, 102, 0.18);
-    color: #25d366;
-  }
-
-  .contact-text {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+  .brief-needs {
+    border: 0;
+    margin: 0;
+    padding: 0;
     min-width: 0;
   }
 
-  .contact-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    font-weight: 600;
+  .brief-needs legend,
+  .brief-label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 1rem;
   }
 
-  .contact-value {
-    color: var(--text);
-    font-size: 0.95rem;
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .opt {
+    font-weight: 400;
+    color: var(--band-muted);
   }
 
-  .contact-arrow {
-    color: var(--text-muted);
-    transition: transform 0.2s ease, color 0.2s ease;
-    flex-shrink: 0;
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
   }
 
-  .contact-item:hover .contact-arrow {
-    color: var(--accent);
-    transform: translate(2px, -2px);
+  .pill {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .pill input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .pill span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--band-line);
+    font-size: 0.975rem;
+    font-weight: 500;
+    transition:
+      background-color var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out),
+      color var(--dur-2) var(--ease-out),
+      padding var(--dur-2) var(--ease-out);
+  }
+
+  /* marca de seleção que entra quando a opção é escolhida */
+  .pill span::before {
+    content: '';
+    width: 0;
+    height: 0.55rem;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) translateY(-2px) scale(0);
+    margin-right: -0.5rem;
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      width var(--dur-2) var(--ease-out),
+      margin var(--dur-2) var(--ease-out);
+  }
+
+  .pill:hover span {
+    border-color: var(--band-muted);
+  }
+
+  .pill input:checked + span {
+    background: var(--band-ink);
+    border-color: var(--band-ink);
+    color: var(--band);
+  }
+
+  .pill input:checked + span::before {
+    width: 0.9rem;
+    height: 0.45rem;
+    margin-right: 0;
+    transform: rotate(-45deg) translateY(-2px) scale(1);
+  }
+
+  .pill input:focus-visible + span {
+    outline: 2px solid var(--band-ink);
+    outline-offset: 3px;
+  }
+
+  .brief-field {
+    display: block;
+  }
+
+  .brief-field textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 6.5rem;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--band-line);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.5;
+    transition: border-color var(--dur-1) ease;
+  }
+
+  .brief-field textarea::placeholder {
+    color: var(--band-muted);
+  }
+
+  .brief-field textarea:focus {
+    outline: none;
+    border-color: var(--band-ink);
+  }
+
+  .brief-send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .btn-send {
+    --btn-bg: var(--band-ink);
+    --btn-fg: var(--band);
+    min-height: 3.5rem;
+    padding: 0 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .brief-alt {
+    color: var(--band-muted);
+    font-size: 0.9375rem;
+  }
+
+  .brief-alt a {
+    color: var(--band-ink);
+  }
+
+  .contact :focus-visible {
+    outline-color: var(--band-ink);
   }
 </style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-brief]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const need = String(data.get('need') || '').trim();
+    const today = String(data.get('today') || '').trim();
+    const lines = ['Olá Pedro!', `Preciso de: ${need}.`];
+    if (today) lines.push(`Hoje eu faço assim: ${today}`);
+    const url = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>

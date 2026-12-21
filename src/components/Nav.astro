@@ -1,164 +1,132 @@
 ---
 import { Icon } from 'astro-icon/components';
-// import LangSwitcher from './LangSwitcher.astro';
+import { WA_DEFAULT } from '../data/site';
 
 const links = [
-  { href: '#servicos', label: 'Serviços', key: 'nav.servicos' },
-  { href: '#projetos', label: 'Projetos', key: 'nav.projetos' },
-  { href: '#processo', label: 'Processo', key: 'nav.processo' },
-  { href: '#sobre', label: 'Sobre', key: 'nav.sobre' },
-  { href: '#contato', label: 'Contato', key: 'nav.contato' },
+  { href: '#resolvo', label: 'O que eu resolvo' },
+  { href: '#como-funciona', label: 'Como funciona' },
+  { href: '#duvidas', label: 'Dúvidas' },
+  { href: '#sobre', label: 'Sobre' },
 ];
 ---
 
 <header class="nav-wrap" data-nav>
   <div class="container-page nav-inner">
-    <a href="#top" class="brand" aria-label="Início">
+    <a href="#top" class="brand" aria-label="Pedro Paiva, voltar ao início">
       <span class="brand-name">Pedro Paiva<span class="brand-dot">.</span></span>
-      <span class="brand-tag">&lt;dev/&gt;</span>
+      <span class="brand-tag" aria-hidden="true">&lt;dev/&gt;</span>
     </a>
 
     <nav class="nav-links" aria-label="Principal">
-      {links.map((l) => (
-        <a href={l.href} class="nav-link">
-          <span data-i18n={l.key}>{l.label}</span>
-        </a>
-      ))}
+      {links.map((l) => <a href={l.href} class="nav-link">{l.label}</a>)}
     </nav>
 
     <div class="nav-right">
-      <!-- Theme Toggle Button (Light/Dark Mode) -->
-      <button
-        type="button"
-        class="theme-toggle-btn"
-        data-theme-toggle
-        aria-label="Alternar tema claro/escuro"
-        title="Alternar tema claro/escuro"
-      >
-        <span class="theme-icon icon-sun">
-          <Icon name="lucide:sun" width="18" height="18" />
-        </span>
-        <span class="theme-icon icon-moon">
-          <Icon name="lucide:moon" width="18" height="18" />
-        </span>
+      <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Alternar tema claro ou escuro">
+        <span class="theme-icon icon-sun"><Icon name="lucide:sun" width="18" height="18" /></span>
+        <span class="theme-icon icon-moon"><Icon name="lucide:moon" width="18" height="18" /></span>
       </button>
 
-      <!-- Language selector hidden from UI, preserved in codebase -->
-      <!-- <LangSwitcher /> -->
-
-      <a
-        href="https://wa.me/5532984019757?text=Ol%C3%A1%20Pedro%2C%20quero%20solicitar%20um%20or%C3%A7amento"
-        target="_blank"
-        rel="noopener"
-        class="btn btn-primary btn-sm nav-cta"
-      >
+      <a href={WA_DEFAULT} target="_blank" rel="noopener" class="btn btn-sm nav-cta">
         <Icon name="simple-icons:whatsapp" width="16" height="16" />
-        <span data-i18n="nav.cta">Solicitar Orçamento</span>
+        Chamar no WhatsApp
       </a>
-    </div>
 
-    <button
-      type="button"
-      class="nav-burger"
-      aria-label="Abrir menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      data-burger
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+      <button
+        type="button"
+        class="nav-burger"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-burger
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
-  <div class="mobile-menu-inner">
-    <span class="mobile-menu-eyebrow" data-i18n="nav.menu">Menu de Navegação</span>
-    <nav class="mobile-menu-nav" aria-label="Mobile">
-      {links.map((l, i) => (
-        <a href={l.href} class="mobile-menu-link" style={`--mm-delay: ${i * 50}ms`}>
-          <span class="mm-label" data-i18n={l.key}>{l.label}</span>
-          <Icon name="lucide:arrow-right" width="18" height="18" class="mm-arrow" />
-        </a>
-      ))}
-    </nav>
-    <a
-      href="https://wa.me/5532984019757?text=Ol%C3%A1%20Pedro%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento"
-      target="_blank"
-      rel="noopener"
-      class="btn btn-whatsapp mobile-menu-cta"
-    >
-      <Icon name="simple-icons:whatsapp" width="18" height="18" />
-      <span data-i18n="nav.cta">Falar no WhatsApp</span>
-    </a>
-  </div>
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true" inert>
+  <nav class="mobile-menu-nav" aria-label="Menu">
+    {links.map((l, i) => (
+      <a href={l.href} class="mobile-menu-link" style={`--i: ${i}`}>{l.label}</a>
+    ))}
+  </nav>
+  <a href={WA_DEFAULT} target="_blank" rel="noopener" class="btn mobile-menu-cta">
+    <Icon name="simple-icons:whatsapp" width="18" height="18" />
+    Chamar no WhatsApp
+  </a>
 </div>
 
 <script>
-  // Theme Toggle Handler
   const themeBtn = document.querySelector('[data-theme-toggle]');
-  if (themeBtn) {
-    const getTheme = () => document.documentElement.dataset.theme || 'light';
-    const setTheme = (t: string) => {
-      document.documentElement.dataset.theme = t;
-      localStorage.setItem('theme', t);
+  themeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  if (burger && menu) {
+    const setOpen = (open: boolean) => {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      menu.setAttribute('aria-hidden', String(!open));
+      menu.toggleAttribute('inert', !open);
+      menu.classList.toggle('is-open', open);
+      burger.classList.toggle('is-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
     };
-    themeBtn.addEventListener('click', () => {
-      const next = getTheme() === 'dark' ? 'light' : 'dark';
-      setTheme(next);
+    burger.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
     });
   }
 
-  // Burger Menu Handler
-  const burger = document.querySelector('[data-burger]') as HTMLButtonElement | null;
-  const menu = document.querySelector('[data-mobile-menu]') as HTMLElement | null;
-  if (burger && menu) {
-    const close = () => {
-      burger.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-hidden', 'true');
-      menu.classList.remove('is-open');
-      burger.classList.remove('is-open');
-      document.body.style.overflow = '';
+  // barra some ao rolar para baixo e volta ao rolar para cima
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (nav) {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('is-scrolled', y > 24);
+      const menuOpen = burger?.getAttribute('aria-expanded') === 'true';
+      nav.classList.toggle('is-hidden', !menuOpen && y > 400 && y > lastY + 4);
+      if (y < lastY - 4 || y <= 400) nav.classList.remove('is-hidden');
+      lastY = y;
     };
-    const toggle = () => {
-      const isOpen = burger.getAttribute('aria-expanded') === 'true';
-      if (isOpen) {
-        close();
-      } else {
-        burger.setAttribute('aria-expanded', 'true');
-        menu.setAttribute('aria-hidden', 'false');
-        menu.classList.add('is-open');
-        burger.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-      }
-    };
-    burger.addEventListener('click', toggle);
-    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
-    });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 </script>
 
 <style>
   .nav-wrap {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    inset: 0 0 auto 0;
     z-index: 50;
     padding: 1.1rem 0;
-    transition: padding 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     border-bottom: 1px solid transparent;
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      padding var(--dur-2) var(--ease-out),
+      background-color var(--dur-2) ease,
+      border-color var(--dur-2) ease;
   }
 
   .nav-wrap.is-scrolled {
-    padding: 0.65rem 0;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    background: color-mix(in oklab, var(--bg) 88%, transparent);
-    border-bottom-color: var(--border);
+    padding: 0.7rem 0;
+    background: color-mix(in oklab, var(--paper) 90%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--line);
+  }
+
+  .nav-wrap.is-hidden {
+    transform: translateY(-100%);
   }
 
   .nav-inner {
@@ -172,221 +140,188 @@ const links = [
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    color: var(--text);
-    text-decoration: none;
   }
 
   .brand-name {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--text);
   }
 
   .brand-dot {
-    color: var(--accent);
-    font-weight: 900;
+    color: var(--brand);
   }
 
   .brand-tag {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    color: var(--accent);
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    padding: 0.15rem 0.45rem;
-    border-radius: 0.4rem;
-    letter-spacing: 0.03em;
+    color: var(--brand);
+    border: 1px solid currentColor;
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
   }
 
   .nav-links {
     display: none;
     gap: 2rem;
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     font-weight: 500;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     .nav-links {
       display: inline-flex;
     }
   }
 
   .nav-link {
-    position: relative;
-    color: var(--text-muted);
-    transition: color 0.2s ease;
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 100%;
-    bottom: -4px;
-    height: 2px;
-    background: var(--accent);
-    transition: right 0.25s ease;
+    color: var(--muted);
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition:
+      color var(--dur-1) ease,
+      background-size var(--dur-2) var(--ease-out);
   }
 
   .nav-link:hover {
-    color: var(--text);
-  }
-
-  .nav-link:hover::after {
-    right: 0;
+    color: var(--ink);
+    background-size: 100% 1.5px;
   }
 
   .nav-right {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
   }
 
-  /* --- theme toggle button --- */
-  .theme-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 0.6rem;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
+  .theme-toggle-btn,
+  .nav-burger {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
     cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: border-color var(--dur-1) ease;
   }
 
-  .theme-toggle-btn:hover {
-    transform: translateY(-1px);
-    border-color: var(--accent);
-    color: var(--accent);
+  .theme-toggle-btn:hover,
+  .nav-burger:hover {
+    border-color: var(--ink);
   }
 
   .theme-icon {
     display: none;
-    align-items: center;
-    justify-content: center;
   }
 
-  :global([data-theme="dark"]) .icon-sun { display: flex; }
-  :global([data-theme="dark"]) .icon-moon { display: none; }
-
-  :global([data-theme="light"]) .icon-sun { display: none; }
-  :global([data-theme="light"]) .icon-moon { display: flex; }
-
-  /* Default when data-theme is unset (light) */
-  :global(:root:not([data-theme])) .icon-sun { display: none; }
-  :global(:root:not([data-theme])) .icon-moon { display: flex; }
+  :global([data-theme='dark']) .icon-sun,
+  :global([data-theme='light']) .icon-moon,
+  :global(:root:not([data-theme])) .icon-moon {
+    display: grid;
+  }
 
   .nav-cta {
     display: none;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .nav-cta {
       display: inline-flex;
     }
   }
 
-  /* --- burger --- */
+  /* ---------- burger ---------- */
   .nav-burger {
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 42px;
-    height: 42px;
-    padding: 10px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 0.6rem;
-    cursor: pointer;
+    position: relative;
   }
 
   .nav-burger span {
-    display: block;
-    height: 2px;
-    width: 100%;
-    background: var(--text);
-    border-radius: 2px;
-    transition: transform 0.3s ease, opacity 0.2s ease;
+    position: absolute;
+    left: 50%;
+    width: 16px;
+    height: 1.5px;
+    margin-left: -8px;
+    background: currentColor;
+    transition: transform var(--dur-2) var(--ease-out);
   }
 
-  .nav-burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-burger.is-open span:nth-child(2) { opacity: 0; }
-  .nav-burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  @media (min-width: 768px) {
-    .nav-burger { display: none; }
+  .nav-burger span:nth-child(1) {
+    transform: translateY(-3px);
   }
 
-  /* --- mobile menu --- */
+  .nav-burger span:nth-child(2) {
+    transform: translateY(3px);
+  }
+
+  .nav-burger.is-open span:nth-child(1) {
+    transform: rotate(45deg);
+  }
+
+  .nav-burger.is-open span:nth-child(2) {
+    transform: rotate(-45deg);
+  }
+
+  @media (min-width: 900px) {
+    .nav-burger {
+      display: none;
+    }
+  }
+
+  /* ---------- menu mobile ---------- */
   .mobile-menu {
     position: fixed;
     inset: 0;
     z-index: 49;
-    background: color-mix(in oklab, var(--bg) 96%, transparent);
-    backdrop-filter: blur(16px);
+    background: var(--paper);
     display: flex;
     flex-direction: column;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    justify-content: space-between;
+    padding: 6.5rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 600ms var(--ease-out);
   }
 
   .mobile-menu.is-open {
-    opacity: 1;
-    visibility: visible;
+    clip-path: inset(0 0 0 0);
   }
 
-  @media (min-width: 768px) {
-    .mobile-menu { display: none !important; }
-  }
-
-  .mobile-menu-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 6rem 1.75rem 2.5rem;
-    flex: 1;
-  }
-
-  .mobile-menu-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--accent);
+  @media (min-width: 900px) {
+    .mobile-menu {
+      display: none;
+    }
   }
 
   .mobile-menu-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    flex: 1;
+    display: grid;
   }
 
   .mobile-menu-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--text);
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 2rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
   }
 
-  .mm-arrow {
-    color: var(--text-muted);
+  .mobile-menu.is-open .mobile-menu-link {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(150ms + var(--i) * 60ms);
   }
 
   .mobile-menu-cta {
-    margin-top: auto;
-    justify-content: center;
     width: 100%;
   }
 </style>
