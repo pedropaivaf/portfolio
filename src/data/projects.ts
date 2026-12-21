@@ -1,15 +1,7 @@
-import nfse01 from '../assets/projects/api-nfse/01-licenca.png';
-import nfse02 from '../assets/projects/api-nfse/02-buscar-nota.png';
-import nfse03 from '../assets/projects/api-nfse/03-iniciar-extracao.png';
-import nfse04 from '../assets/projects/api-nfse/04-extraindo.png';
 import nfse05 from '../assets/projects/api-nfse/05-resultado-busca.png';
 import nfse06 from '../assets/projects/api-nfse/06-notas-fiscais.png';
-import nfse07 from '../assets/projects/api-nfse/07-por-competencia.png';
-import nfse08 from '../assets/projects/api-nfse/08-empresas.png';
-import nfse09 from '../assets/projects/api-nfse/09-nova-empresa.png';
-import nfse10 from '../assets/projects/api-nfse/10-licencas.png';
-import nfse11 from '../assets/projects/api-nfse/11-configuracoes.png';
-import smartParkImg from '../assets/projects/smartparkjf.png';
+import smartPark01 from '../assets/projects/smartparkjf/01-controle.png';
+import smartPark02 from '../assets/projects/smartparkjf/02-financeiro.png';
 import reservaQuadraImg from '../assets/projects/reservaquadra.png';
 import mbChatImg from '../assets/projects/mbchat.png';
 
@@ -68,7 +60,7 @@ export const cases: Project[] = [
       'Olá Pedro! Tenho um escritório e quero parar de baixar notas fiscais uma por uma.',
     status: 'ativo',
     image: nfse06,
-    gallery: [nfse06, nfse01, nfse02, nfse03, nfse04, nfse05, nfse07, nfse08, nfse09, nfse10, nfse11],
+    gallery: [nfse06, nfse05],
   },
   {
     slug: 'reservaquadra',
@@ -127,7 +119,8 @@ export const cases: Project[] = [
     ctaMessage: 'Olá Pedro! Tenho um estacionamento e quero um sistema de controle.',
     // Projeto encerrado: sem link público (o site antigo está com o certificado SSL vencido).
     status: 'encerrado',
-    image: smartParkImg,
+    image: smartPark01,
+    gallery: [smartPark01, smartPark02],
   },
 ];
 
