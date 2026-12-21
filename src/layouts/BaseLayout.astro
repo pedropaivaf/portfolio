@@ -64,7 +64,7 @@ const i18nJson = JSON.stringify(translations);
     <Lightbox />
 
     <!-- Botão fixo do WhatsApp: só no celular, onde a barra não mostra o botão -->
-    <a href={WA_DEFAULT} target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Chamar no WhatsApp" data-fab>
+    <a href={WA_DEFAULT} target="_blank" rel="noopener" class="floating-wa-btn is-away" aria-label="Chamar no WhatsApp" data-fab>
       <Icon name="simple-icons:whatsapp" width="24" height="24" />
     </a>
 
@@ -151,13 +151,20 @@ const i18nJson = JSON.stringify(translations);
           });
         });
 
-      // --- Botão fixo some sobre o formulário de contato ---
+      // --- Botão fixo: só aparece depois que o botão principal do topo sai da tela,
+      //     e some de novo sobre o formulário de contato ---
       const fab = document.querySelector<HTMLElement>('[data-fab]');
-      const contact = document.getElementById('contato');
-      if (fab && contact) {
-        new IntersectionObserver(([e]) => fab.classList.toggle('is-away', e.isIntersecting), {
-          threshold: 0.15,
-        }).observe(contact);
+      if (fab) {
+        const heroCta = document.querySelector('.hero-actions');
+        const contact = document.getElementById('contato');
+        const seen = new Map<Element, boolean>();
+        const update = () => fab.classList.toggle('is-away', [...seen.values()].some(Boolean));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+          update();
+        }, { threshold: 0.15 });
+        [heroCta, contact].forEach((el) => el && io.observe(el));
+        if (!heroCta && !contact) fab.classList.remove('is-away');
       }
 
       // --- Reveal on scroll ---
@@ -195,17 +202,9 @@ const i18nJson = JSON.stringify(translations);
     background: var(--ink);
     color: var(--paper);
     box-shadow: var(--shadow-md);
-    animation: fab-in var(--dur-3) var(--ease-out) 1.6s backwards;
   }
 
-  @keyframes fab-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px) scale(0.8);
-    }
-  }
-
-  /* some quando o formulário de contato está na tela */
+  /* escondido enquanto o botão principal do topo ou o formulário de contato estão na tela */
   .floating-wa-btn.is-away {
     opacity: 0;
     transform: translateY(20px) scale(0.8);
