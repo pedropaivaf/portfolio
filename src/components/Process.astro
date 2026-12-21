@@ -1,161 +1,161 @@
 ---
-import SectionTitle from './SectionTitle.astro';
-import { Icon } from 'astro-icon/components';
-
 const steps = [
   {
-    num: '01',
-    titleKey: 'process.step1.title',
-    title: 'Briefing & Alinhamento',
-    descKey: 'process.step1.desc',
-    desc: 'Entendo o seu negócio, os objetivos da empresa e mapeio todas as funcionalidades necessárias para garantir o melhor ROI.',
-    icon: 'lucide:message-square-code'
+    title: 'A gente conversa',
+    text: 'Você me conta como faz hoje, pelo WhatsApp ou numa chamada. Não precisa saber nada de tecnologia.',
+    you: 'Explicar a rotina e onde ela trava.',
   },
   {
-    num: '02',
-    titleKey: 'process.step2.title',
-    title: 'Arquitetura & Design',
-    descKey: 'process.step2.desc',
-    desc: 'Definição da estrutura visual e técnica da aplicação antes de escrever o código. Zero surpresas durante o projeto.',
-    icon: 'lucide:pen-tool'
+    title: 'Você recebe a proposta',
+    text: 'Mando por escrito o que vai ser feito, o prazo e o valor fechado. Só começo depois que você aprovar.',
+    you: 'Ler, tirar dúvidas e aprovar.',
   },
   {
-    num: '03',
-    titleKey: 'process.step3.title',
-    title: 'Desenvolvimento Ágil',
-    descKey: 'process.step3.desc',
-    desc: 'Construção com stack moderna (React, Node, Supabase, Electron), código limpo, testes contínuos e prévias para acompanhamento.',
-    icon: 'lucide:code-2'
+    title: 'Eu construo, você acompanha',
+    text: 'Você recebe versões de teste durante o desenvolvimento e pede ajustes antes da entrega final.',
+    you: 'Testar e dizer o que mudar.',
   },
   {
-    num: '04',
-    titleKey: 'process.step4.title',
-    title: 'Publicação & Suporte',
-    descKey: 'process.step4.desc',
-    desc: 'Deploy em produção (domínio, servidor, loja/download), treinamento de uso e assistência técnica contínua pós-entrega.',
-    icon: 'lucide:rocket'
-  }
+    title: 'Entrega e suporte',
+    text: 'Coloco no ar, instalo onde precisar, ensino quem vai usar e continuo por perto depois da entrega.',
+    you: 'Começar a usar.',
+  },
 ];
 ---
 
-<section id="processo" class="section section-alt">
+<section id="como-funciona" class="section process">
   <div class="container-page">
-    <SectionTitle
-      eyebrow="Como funciona"
-      title="Um processo claro e sem surpresas do início ao fim"
-      lead="Transparência total em cada etapa do desenvolvimento para você focar no crescimento da sua empresa."
-      eyebrowKey="process.eyebrow"
-      titleKey="process.title"
-      leadKey="process.lead"
-    />
+    <header class="section-head">
+      <h2 class="t-h2">Como funciona</h2>
+      <p class="t-lead">Quatro etapas. Você sabe o preço antes de começar e vê o sistema antes de ele ficar pronto.</p>
+    </header>
 
-    <div class="process-grid">
+    <ol class="track">
       {steps.map((s, i) => (
-        <div class="process-step reveal" style={`--reveal-delay: ${i * 90}ms`}>
-          <div class="step-num-wrap">
-            <span class="step-num">{s.num}</span>
-            <span class="step-icon">
-              <Icon name={s.icon} width="20" height="20" />
-            </span>
-          </div>
-
-          <h3 class="step-title" data-i18n={s.titleKey}>{s.title}</h3>
-          <p class="step-desc" data-i18n={s.descKey}>{s.desc}</p>
-
-          {i < steps.length - 1 && (
-            <div class="step-connector" aria-hidden="true"></div>
-          )}
-        </div>
+        <li class="stop" style={`--n: ${i}`}>
+          <span class="stop-num" aria-hidden="true">{i + 1}</span>
+          <h3 class="stop-title">{s.title}</h3>
+          <p class="stop-text">{s.text}</p>
+          <p class="stop-you"><strong>Sua parte:</strong> {s.you}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
 
 <style>
-  .section {
-    padding: clamp(3.5rem, 8vw, 6rem) 0;
+  .process {
+    border-top: 1px solid var(--line);
   }
 
-  .section-alt {
-    background: rgba(255, 255, 255, 0.015);
-    border-y: 1px solid var(--border);
-  }
-
-  .process-grid {
+  .track {
+    --rail-top: 1.25rem;
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    position: relative;
+    gap: 2.5rem;
   }
 
-  @media (min-width: 640px) {
-    .process-grid {
-      grid-template-columns: 1fr 1fr;
+  @media (min-width: 900px) {
+    .track {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    /* trilho por trás dos números, preenchido conforme a rolagem */
+    .track::before,
+    .track::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--rail-top);
+      height: 2px;
+      background: var(--line);
+    }
+
+    .track::after {
+      background: var(--ink);
+      transform-origin: left;
     }
   }
 
-  @media (min-width: 1024px) {
-    .process-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .process-step {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 1.1rem;
-    padding: 1.6rem 1.4rem;
-    display: flex;
-    flex-direction: column;
+  .stop {
     position: relative;
-    transition: transform 0.25s ease, border-color 0.25s ease;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
   }
 
-  .process-step:hover {
-    transform: translateY(-4px);
-    border-color: rgba(16, 185, 129, 0.4);
-  }
-
-  .step-num-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.25rem;
-  }
-
-  .step-num {
-    font-family: var(--font-mono);
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-  }
-
-  .step-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 0.55rem;
-    background: rgba(16, 185, 129, 0.1);
-    color: var(--accent-light);
-  }
-
-  .step-title {
-    font-size: 1.1rem;
+  .stop-num {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--ink);
     font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.6rem;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.75rem;
   }
 
-  .step-desc {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-    line-height: 1.6;
+  .stop-title {
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
 
-  .step-connector {
-    display: none;
+  .stop-text {
+    color: var(--muted);
+  }
+
+  .stop-you {
+    font-size: 0.9375rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--line);
+  }
+
+  .stop-you strong {
+    font-weight: 650;
+  }
+
+  /* motion ligada à rolagem, onde o navegador suporta */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+      .track {
+        view-timeline: --track block;
+      }
+
+      .track::after {
+        animation: rail linear both;
+        animation-timeline: --track;
+        animation-range: cover 15% cover 50%;
+      }
+
+      .stop-num {
+        animation: stop-fill linear both;
+        animation-timeline: --track;
+        animation-range: cover calc(15% + var(--n) * 8.75%) cover calc(17% + var(--n) * 8.75%);
+      }
+    }
+  }
+
+  @keyframes rail {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes stop-fill {
+    to {
+      background: var(--ink);
+      color: var(--paper);
+    }
   }
 </style>

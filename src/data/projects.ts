@@ -12,89 +12,130 @@ import nfse11 from '../assets/projects/api-nfse/11-configuracoes.png';
 import smartParkImg from '../assets/projects/smartparkjf.png';
 import reservaQuadraImg from '../assets/projects/reservaquadra.png';
 import mbChatImg from '../assets/projects/mbchat.png';
-import fitai01 from '../assets/projects/fitai/01-home.png';
-import fitai02 from '../assets/projects/fitai/02-fichas.png';
-import fitai03 from '../assets/projects/fitai/03-fichas-adicionar.png';
-import fitai04 from '../assets/projects/fitai/04-progresso.png';
-import fitai05 from '../assets/projects/fitai/05-perfil.png';
-import fitai06 from '../assets/projects/fitai/06-config.png';
 
 export type Project = {
   slug: string;
   name: string;
-  tagline: string;
-  description: string;
-  stack: string[];
+  /** Para quem o sistema foi feito, em poucas palavras. */
+  audience: string;
+  /** A dor, escrita como o cliente falaria. */
+  pain: string;
+  /** Versão curta da dor, usada na lista do topo da página. */
+  painShort: string;
+  /** Como era feito antes. */
+  before: string;
+  /** O que o sistema faz agora. */
+  after: string;
+  /** Fatos verificáveis sobre o projeto. */
+  facts: string[];
+  /**
+   * Resultado com número real (ex.: "De 6 horas para 10 minutos por mês").
+   * PREENCHER: deixe undefined até ter o dado; o bloco só aparece quando houver valor.
+   */
+  result?: string;
+  /** Mensagem que o botão "Tenho esse problema" envia no WhatsApp. */
+  ctaMessage: string;
+  /**
+   * ativo: sistema no ar, com link público.
+   * encerrado: entregue, mas sem link público hoje. O caso continua na página sem o link.
+   */
+  status: 'ativo' | 'encerrado';
   live?: string;
-  repo?: string;
   image: ImageMetadata;
   gallery?: ImageMetadata[];
   imageFit?: 'cover' | 'contain';
-  status: 'live' | 'archived';
-  featured: boolean;
 };
 
-export const projects: Project[] = [
+/** Casos exibidos em "O que eu já resolvi", na ordem da página. */
+export const cases: Project[] = [
   {
     slug: 'api-nfse',
     name: 'API NFSe',
-    tagline: 'Baixador automático de Notas Fiscais de Serviço',
-    description:
-      'Aplicação desktop que autentica via Certificado Digital A1 (mTLS) ou usuário/senha no Portal Nacional Gov.br e baixa XMLs de NFS-e em lote usando web scraping dos portais municipais. Gerencia múltiplas empresas, sincronizando automaticamente via expressão cron configurável e exibe histórico completo categorizando por competência. Utilizado por escritórios de contabilidade.',
-    stack: ['Electron 28', 'React 19', 'Express 5', 'Supabase', 'Web Scraping', 'mTLS / Certificado A1'],
-    image: nfse01,
-    gallery: [nfse01, nfse02, nfse03, nfse04, nfse05, nfse06, nfse07, nfse08, nfse09, nfse10, nfse11],
-    status: 'live',
-    featured: true,
-  },
-  {
-    slug: 'smartparkjf',
-    name: 'SmartParkJF',
-    tagline: 'Estacionamento inteligente em operação real',
-    description:
-      'SaaS de gestão para estacionamentos, o sistema está operando atualmente em Juiz de Fora. Monorepo contendo app desktop (Electron), site comercial, painel web de gestão e portal de download. Funcionalidades: Controle de entrada e saída de veículos, fechamento de caixa (financeiro) em tempo real, multi-empresa. Build e releases automatizados via GitHub Actions.',
-    stack: ['Electron', 'React', 'Node.js', 'Supabase', 'Vite', 'GitHub Actions'],
-    live: 'https://smartparkjfsistema.com.br',
-    image: smartParkImg,
-    status: 'live',
-    featured: true,
+    audience: 'Escritórios de contabilidade',
+    pain: 'Baixar nota fiscal de serviço uma por uma, empresa por empresa, no portal.',
+    painShort: 'Baixar nota fiscal uma por uma no portal',
+    before:
+      'Todo mês alguém do escritório entra no portal, cliente por cliente, e baixa cada XML na mão.',
+    after:
+      'O programa entra no Portal Nacional com o certificado digital de cada cliente, baixa todas as notas sozinho no horário programado e organiza tudo por empresa e por mês.',
+    facts: [
+      'Usado por escritório de contabilidade',
+      'Funciona com certificado A1 ou login e senha',
+      'O mês inteiro baixado em ZIP com um clique',
+    ],
+    result: undefined,
+    ctaMessage:
+      'Olá Pedro! Tenho um escritório e quero parar de baixar notas fiscais uma por uma.',
+    status: 'ativo',
+    image: nfse06,
+    gallery: [nfse06, nfse01, nfse02, nfse03, nfse04, nfse05, nfse07, nfse08, nfse09, nfse10, nfse11],
   },
   {
     slug: 'reservaquadra',
     name: 'ReservaQuadra',
-    tagline: 'Reserva de quadras esportivas multi-centro',
-    description:
-      'Plataforma de agendamento de quadras com arquitetura multi-centro. Fluxo completo de reserva, pagamento integrado via Webhook do Mercado Pago (PIX), comunidade, campeonatos e gestão para proprietários.',
-    stack: ['React', 'Node.js', 'Supabase', 'PostgreSQL', 'Webhook Mercado Pago (PIX)'],
+    audience: 'Quadras e centros esportivos',
+    pain: 'Receber reserva pelo WhatsApp e ficar correndo atrás de pagamento.',
+    painShort: 'Confirmar reserva e PIX pelo WhatsApp',
+    before:
+      'Horários numa agenda, reserva confirmada por mensagem e PIX conferido um por um no extrato.',
+    after:
+      'O cliente escolhe quadra e horário pelo site, paga no PIX e a reserva se confirma sozinha quando o pagamento cai. O dono vê a agenda de todas as quadras num painel.',
+    facts: [
+      'PIX confirmado automaticamente pelo Mercado Pago',
+      'Várias quadras e centros no mesmo painel',
+      'Campeonatos e comunidade de jogadores',
+    ],
+    result: undefined,
+    ctaMessage: 'Olá Pedro! Tenho quadras e quero um sistema de reservas com pagamento.',
+    status: 'ativo',
     live: 'https://reservaquadra.app',
     image: reservaQuadraImg,
-    status: 'live',
-    featured: true,
-  },
-  {
-    slug: 'fitai',
-    name: 'FitAI',
-    tagline: 'Treinos personalizados gerados por IA',
-    description:
-      'App mobile que gera fichas de treino personalizadas com IA. Interface nativa Flutter, geração contextual via modelo de linguagem e sincronização de histórico. PWA disponível na web.',
-    stack: ['Flutter', 'Dart', 'Gemini API', 'Supabase'],
-    live: 'https://fitaitreino.netlify.app',
-    image: fitai01,
-    gallery: [fitai01, fitai02, fitai03, fitai04, fitai05, fitai06],
-    imageFit: 'contain',
-    status: 'live',
-    featured: true,
   },
   {
     slug: 'mbchat',
     name: 'MBChat',
-    tagline: 'Chat Interno para Redes Locais',
-    description:
-      'Aplicação de mensagens instantâneas em Python para redes LAN com transferência de arquivos, notificações e histórico persistente. Deploy público via GitHub Pages.',
-    stack: ['Python', 'SQLite', 'UDP/TCP'],
+    audience: 'Escritórios e equipes internas',
+    pain: 'Equipe falando de trabalho no WhatsApp pessoal e arquivo se perdendo.',
+    painShort: 'Passar arquivo da equipe por WhatsApp pessoal',
+    before:
+      'Recado importante misturado com conversa pessoal e arquivo indo por e-mail ou pen drive.',
+    after:
+      'Um chat interno que roda na rede do escritório: mensagens, envio de arquivos e histórico guardado, sem depender de serviço de fora.',
+    facts: ['Criado para um escritório de contabilidade', 'Funciona na rede local, sem servidor externo'],
+    result: undefined,
+    ctaMessage: 'Olá Pedro! Quero um sistema de comunicação interna para a minha equipe.',
+    status: 'ativo',
     live: 'https://pedropaivaf.github.io/MBchat',
     image: mbChatImg,
-    status: 'live',
-    featured: true,
+  },
+  {
+    slug: 'smartparkjf',
+    name: 'SmartParkJF',
+    audience: 'Estacionamentos',
+    pain: 'Controlar entrada de carro, mensalista e caixa no caderno ou na planilha.',
+    painShort: 'Anotar entrada de carro no caderno',
+    before:
+      'Entrada anotada no papel, mensalista conferido de memória e o caixa fechado no fim do dia torcendo para bater.',
+    after:
+      'Um programa no computador do guichê registra entrada e saída, imprime o ticket e fecha o caixa. O dono acompanha movimento e faturamento pelo navegador, de qualquer lugar.',
+    facts: [
+      'Feito para um estacionamento de Juiz de Fora',
+      'Caixa e relatórios atualizados na hora',
+      'Mais de uma unidade no mesmo sistema',
+    ],
+    result: undefined,
+    ctaMessage: 'Olá Pedro! Tenho um estacionamento e quero um sistema de controle.',
+    // Projeto encerrado: sem link público (o site antigo está com o certificado SSL vencido).
+    status: 'encerrado',
+    image: smartParkImg,
+  },
+];
+
+/** Projetos ativos que não são caso principal (não resolvem uma dor de empresa). */
+export const otherProjects = [
+  {
+    name: 'FitIA',
+    desc: 'um aplicativo que monta treinos personalizados com inteligência artificial',
+    live: 'https://fitaitreino.netlify.app',
   },
 ];

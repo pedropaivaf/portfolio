@@ -1,278 +1,195 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
-import avatar from '../assets/perfil.jpg';
+import { cases } from '../data/projects';
+import { WA_DEFAULT } from '../data/site';
+
+const routine = cases.map((c) => c.painShort);
+const strikeStart = 1500; // ms: quando o primeiro risco começa
+const strikeStep = 420; // ms entre um risco e o próximo
+const doneAt = strikeStart + routine.length * strikeStep + 150;
 ---
 
 <section id="top" class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-glow-1" aria-hidden="true"></div>
-  <div class="hero-glow-2" aria-hidden="true"></div>
-
-  <div class="container-page hero-inner">
-    <div class="hero-content">
-      <h1 class="h-display rise" style="--reveal-delay: 80ms" data-i18n-html="hero.title">
-        Desenvolvimento Web & Software <span class="text-accent">sob medida</span> para o seu negócio
+  <div class="container-page hero-grid">
+    <div class="hero-copy">
+      <h1 class="t-display hero-title">
+        <span class="ln"><span style="--i: 0">Seu negócio perde horas</span></span>
+        <span class="ln"><span style="--i: 1">com tarefas que um sistema</span></span>
+        <span class="ln"><span style="--i: 2">faria sozinho.</span></span>
       </h1>
 
-      <p class="hero-bio reveal" style="--reveal-delay: 180ms" data-i18n="hero.bio">
-        Transformo ideias e processos manuais em produtos digitais de alta performance — sistemas de gestão web, aplicações desktop com Electron, SaaS e landing pages otimizadas para converter visitantes em clientes.
+      <p class="t-lead hero-lead step" style="--d: 520ms">
+        Sou Pedro Paiva, desenvolvedor em Juiz de Fora. Crio sistemas sob medida que tiram o trabalho
+        repetitivo da sua rotina: sem caderno, sem planilha, sem retrabalho.
       </p>
 
-      <div class="hero-ctas reveal" style="--reveal-delay: 280ms">
-        <a 
-          href="https://wa.me/5532984019757?text=Ol%C3%A1%20Pedro%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20meu%20projeto" 
-          target="_blank" 
-          rel="noopener" 
-          class="btn btn-whatsapp"
-        >
+      <div class="hero-actions step" style="--d: 640ms">
+        <a href={WA_DEFAULT} target="_blank" rel="noopener" class="btn">
           <Icon name="simple-icons:whatsapp" width="18" height="18" />
-          <span data-i18n="hero.cta.whatsapp">Falar no WhatsApp</span>
+          Me conta o problema no WhatsApp
         </a>
-        <a href="#projetos" class="btn btn-ghost">
-          <Icon name="lucide:arrow-down-right" width="18" height="18" />
-          <span data-i18n="hero.cta.projects">Ver projetos em produção</span>
+        <a href="#resolvo" class="link-arrow">
+          Ver o que eu já resolvi
+          <Icon name="lucide:arrow-down" width="16" height="16" />
         </a>
       </div>
 
-      <div class="hero-meta reveal" style="--reveal-delay: 380ms">
-        <div class="meta-item">
-          <Icon name="lucide:check-circle-2" width="16" height="16" class="meta-icon" />
-          <span data-i18n="hero.meta.prod">Sistemas rodando em operação real</span>
-        </div>
-        <div class="meta-item">
-          <Icon name="lucide:map-pin" width="16" height="16" class="meta-icon" />
-          <span data-i18n="hero.meta.location">Juiz de Fora, MG (Atendimento Global)</span>
-        </div>
-      </div>
+      <p class="t-small hero-note step" style="--d: 760ms">
+        Respondo em até 24 horas. A conversa e o orçamento não custam nada.
+      </p>
     </div>
 
-    <!-- Editorial Glassmorphism Photo Showcase -->
-    <div class="hero-visual reveal" style="--reveal-delay: 120ms">
-      <div class="editorial-card">
-        <div class="hero-photo-wrap">
-          <Image src={avatar} alt="Pedro Paiva Ferreira" class="hero-photo" />
-        </div>
-
-        <div class="avatar-card-info">
-          <h3 class="card-name">Pedro Paiva Ferreira</h3>
-          <div class="card-role-wrap">
-            <span class="role-pill">
-              <span class="pill-dot"></span>
-              <span>Desenvolvedor Full-Stack</span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <figure class="routine step" style={`--d: 900ms; --done: ${doneAt}ms`} aria-labelledby="routine-cap">
+      <figcaption id="routine-cap" class="routine-cap">Tarefas que meus clientes faziam na mão</figcaption>
+      <ol class="routine-list">
+        {routine.map((item, i) => (
+          <li style={`--s: ${strikeStart + i * strikeStep}ms`}>
+            <span class="routine-text">{item}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="routine-done">
+        <Icon name="lucide:check" width="20" height="20" />
+        Um sistema passou a fazer isso por eles.
+      </p>
+    </figure>
   </div>
 </section>
 
 <style>
   .hero {
-    position: relative;
-    padding-top: 7rem;
-    padding-bottom: 4rem;
-    overflow: hidden;
-    min-height: calc(100vh - 4rem);
-    display: flex;
-    align-items: center;
+    padding-top: clamp(7rem, 14vw, 10rem);
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
+    border-bottom: 1px solid var(--line);
   }
 
-  @media (min-width: 960px) {
-    .hero {
-      padding-top: 8.5rem;
-      padding-bottom: 5rem;
-    }
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image:
-      radial-gradient(ellipse 60% 50% at 50% -10%, rgba(16, 185, 129, 0.15), transparent 70%),
-      linear-gradient(to bottom, var(--hero-blend), var(--bg));
-    pointer-events: none;
-  }
-
-  .hero-glow-1,
-  .hero-glow-2 {
-    position: absolute;
-    border-radius: 999px;
-    filter: blur(90px);
-    opacity: 0.25;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  :global([data-theme="light"]) .hero-glow-1,
-  :global([data-theme="light"]) .hero-glow-2 {
-    opacity: 0.12;
-  }
-
-  .hero-glow-1 {
-    width: 380px;
-    height: 380px;
-    background: #10b981;
-    top: 5%;
-    right: 5%;
-  }
-
-  .hero-glow-2 {
-    width: 300px;
-    height: 300px;
-    background: #059669;
-    bottom: 5%;
-    left: -5%;
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 1;
+  .hero-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: clamp(3rem, 6vw, 4.5rem);
     align-items: center;
   }
 
-  @media (min-width: 960px) {
-    .hero-inner {
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 3.5rem;
+  @media (min-width: 1000px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     }
   }
 
-  .hero-content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  .hero-copy {
+    display: grid;
+    gap: 1.75rem;
+    justify-items: start;
   }
 
-  .text-accent {
-    color: var(--accent);
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .hero-bio {
-    font-size: clamp(1rem, 1.2vw, 1.15rem);
-    color: var(--text-muted);
-    max-width: 36rem;
-    line-height: 1.7;
-  }
-
-  .hero-ctas {
-    display: flex;
-    gap: 0.85rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-  }
-
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 1rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.88rem;
-    color: var(--text-muted);
-  }
-
-  .meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .meta-icon {
-    color: var(--accent);
-  }
-
-  .hero-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .editorial-card {
-    position: relative;
-    width: 100%;
-    max-width: 330px;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  .hero-photo-wrap {
-    width: 100%;
-    aspect-ratio: 4 / 4.5;
-    border-radius: 1.4rem;
+  /* cada linha do título sobe de dentro de uma máscara */
+  .hero-title .ln {
+    display: block;
     overflow: hidden;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-lg);
-    transition: transform 0.3s ease, border-color 0.3s ease;
-    background: var(--bg-elev);
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
   }
 
-  .hero-photo-wrap:hover {
-    transform: translateY(-3px);
-    border-color: rgba(16, 185, 129, 0.4);
+  .hero-title .ln > span {
+    display: inline-block;
+    animation: line-up 1s var(--ease-out) both;
+    animation-delay: calc(120ms + var(--i) * 90ms);
   }
 
-  .hero-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
+  @keyframes line-up {
+    from {
+      transform: translateY(105%);
+    }
   }
 
-  .avatar-card-info {
-    background: var(--bg-elev);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    padding: 1rem 1.2rem;
-    box-shadow: var(--shadow-md);
+  .step {
+    animation: step-in var(--dur-3) var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  .hero-actions {
     display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    transition: border-color 0.3s ease;
-  }
-
-  .editorial-card:hover .avatar-card-info {
-    border-color: rgba(16, 185, 129, 0.3);
-  }
-
-  .card-name {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.25;
-  }
-
-  .card-role-wrap {
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 1rem 1.75rem;
   }
 
-  .role-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.82rem;
+  .hero-note {
+    margin-top: -0.5rem;
+  }
+
+  /* ---------- rotina riscada ---------- */
+  .routine {
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .routine-cap {
+    font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--accent-light);
+    color: var(--muted);
+    margin-bottom: 0.75rem;
   }
 
-  .pill-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
+  .routine-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .routine-list li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  /* risco desenhado da esquerda para a direita; funciona mesmo quando o texto quebra linha */
+  .routine-text {
+    background-image: linear-gradient(var(--brand), var(--brand));
+    background-repeat: no-repeat;
+    background-position: 0 58%;
+    background-size: 0% 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation:
+      strike 520ms var(--ease-in-out) var(--s) both,
+      text-dim var(--dur-2) ease calc(var(--s) + 180ms) both;
+  }
+
+  @keyframes strike {
+    to {
+      background-size: 100% 0.12em;
+    }
+  }
+
+  @keyframes text-dim {
+    to {
+      color: var(--muted);
+    }
+  }
+
+  .routine-done {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    font-weight: 650;
+    color: var(--brand);
+    animation: step-in var(--dur-3) var(--ease-out) both;
+    animation-delay: var(--done);
+  }
+
+  .routine-done :global(svg) {
     flex-shrink: 0;
   }
 </style>
