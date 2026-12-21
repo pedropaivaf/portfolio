@@ -35,6 +35,11 @@ export type Project = {
   result?: string;
   /** Mensagem que o botão "Tenho esse problema" envia no WhatsApp. */
   ctaMessage: string;
+  /**
+   * ativo: sistema no ar, com link público.
+   * encerrado: entregue, mas sem link público hoje. O caso continua na página sem o link.
+   */
+  status: 'ativo' | 'encerrado';
   live?: string;
   image: ImageMetadata;
   gallery?: ImageMetadata[];
@@ -61,28 +66,9 @@ export const cases: Project[] = [
     result: undefined,
     ctaMessage:
       'Olá Pedro! Tenho um escritório e quero parar de baixar notas fiscais uma por uma.',
+    status: 'ativo',
     image: nfse06,
     gallery: [nfse06, nfse01, nfse02, nfse03, nfse04, nfse05, nfse07, nfse08, nfse09, nfse10, nfse11],
-  },
-  {
-    slug: 'smartparkjf',
-    name: 'SmartParkJF',
-    audience: 'Estacionamentos',
-    pain: 'Controlar entrada de carro, mensalista e caixa no caderno ou na planilha.',
-    painShort: 'Anotar entrada de carro no caderno',
-    before:
-      'Entrada anotada no papel, mensalista conferido de memória e o caixa fechado no fim do dia torcendo para bater.',
-    after:
-      'Um programa no computador do guichê registra entrada e saída, imprime o ticket e fecha o caixa. O dono acompanha movimento e faturamento pelo navegador, de qualquer lugar.',
-    facts: [
-      'Em operação num estacionamento de Juiz de Fora',
-      'Caixa e relatórios atualizados na hora',
-      'Mais de uma unidade no mesmo sistema',
-    ],
-    result: undefined,
-    ctaMessage: 'Olá Pedro! Tenho um estacionamento e quero um sistema de controle.',
-    live: 'https://smartparkjfsistema.com.br',
-    image: smartParkImg,
   },
   {
     slug: 'reservaquadra',
@@ -101,6 +87,7 @@ export const cases: Project[] = [
     ],
     result: undefined,
     ctaMessage: 'Olá Pedro! Tenho quadras e quero um sistema de reservas com pagamento.',
+    status: 'ativo',
     live: 'https://reservaquadra.app',
     image: reservaQuadraImg,
   },
@@ -117,16 +104,31 @@ export const cases: Project[] = [
     facts: ['Criado para um escritório de contabilidade', 'Funciona na rede local, sem servidor externo'],
     result: undefined,
     ctaMessage: 'Olá Pedro! Quero um sistema de comunicação interna para a minha equipe.',
+    status: 'ativo',
     live: 'https://pedropaivaf.github.io/MBchat',
     image: mbChatImg,
   },
-];
-
-/** Projetos que não entram como caso principal. */
-export const otherProjects = [
   {
-    name: 'FitAI',
-    desc: 'aplicativo que monta fichas de treino com inteligência artificial',
-    live: 'https://fitaitreino.netlify.app',
+    slug: 'smartparkjf',
+    name: 'SmartParkJF',
+    audience: 'Estacionamentos',
+    pain: 'Controlar entrada de carro, mensalista e caixa no caderno ou na planilha.',
+    painShort: 'Anotar entrada de carro no caderno',
+    before:
+      'Entrada anotada no papel, mensalista conferido de memória e o caixa fechado no fim do dia torcendo para bater.',
+    after:
+      'Um programa no computador do guichê registra entrada e saída, imprime o ticket e fecha o caixa. O dono acompanha movimento e faturamento pelo navegador, de qualquer lugar.',
+    facts: [
+      'Feito para um estacionamento de Juiz de Fora',
+      'Caixa e relatórios atualizados na hora',
+      'Mais de uma unidade no mesmo sistema',
+    ],
+    result: undefined,
+    ctaMessage: 'Olá Pedro! Tenho um estacionamento e quero um sistema de controle.',
+    // Site smartparkjfsistema.com.br com certificado SSL vencido desde 23/05/2026: link removido.
+    status: 'encerrado',
+    image: smartParkImg,
   },
 ];
+
+// FitAI saiu da página: fitaitreino.netlify.app fica preso na tela de carregamento (erro React #329).
