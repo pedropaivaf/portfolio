@@ -125,10 +125,17 @@ export const cases: Project[] = [
     ],
     result: undefined,
     ctaMessage: 'Olá Pedro! Tenho um estacionamento e quero um sistema de controle.',
-    // Site smartparkjfsistema.com.br com certificado SSL vencido desde 23/05/2026: link removido.
+    // Projeto encerrado: sem link público (o site antigo está com o certificado SSL vencido).
     status: 'encerrado',
     image: smartParkImg,
   },
 ];
 
-// FitAI saiu da página: fitaitreino.netlify.app fica preso na tela de carregamento (erro React #329).
+/** Projetos ativos que não são caso principal (não resolvem uma dor de empresa). */
+export const otherProjects = [
+  {
+    name: 'FitIA',
+    desc: 'um aplicativo que monta treinos personalizados com inteligência artificial',
+    live: 'https://fitaitreino.netlify.app',
+  },
+];

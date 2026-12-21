@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import { cases } from '../data/projects';
+import { cases, otherProjects } from '../data/projects';
 import { wa } from '../data/site';
 
 // URLs otimizadas da galeria de cada caso, para o lightbox
@@ -116,6 +116,12 @@ const galleries = await Promise.all(
     </div>
 
     <p class="cases-other">
+      {otherProjects.map((p) => (
+        <>
+          Também fiz o{' '}
+          <a href={p.live} target="_blank" rel="noopener" class="link-arrow">{p.name}</a>, {p.desc}.{' '}
+        </>
+      ))}
       Seu problema não está nessa lista? Sites, automações e aplicativos também entram:
       <a href="#contato" class="link-arrow">me conta o seu</a>.
     </p>
