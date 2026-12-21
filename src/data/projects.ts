@@ -1,5 +1,5 @@
-import nfse05 from '../assets/projects/api-nfse/05-resultado-busca.png';
-import nfse06 from '../assets/projects/api-nfse/06-notas-fiscais.png';
+import nfse01 from '../assets/projects/api-nfse/01-notas-fiscais.png';
+import nfse02 from '../assets/projects/api-nfse/02-painel.png';
 import smartPark01 from '../assets/projects/smartparkjf/01-controle.png';
 import smartPark02 from '../assets/projects/smartparkjf/02-financeiro.png';
 import reservaQuadraImg from '../assets/projects/reservaquadra.png';
@@ -59,8 +59,8 @@ export const cases: Project[] = [
     ctaMessage:
       'Olá Pedro! Tenho um escritório e quero parar de baixar notas fiscais uma por uma.',
     status: 'ativo',
-    image: nfse06,
-    gallery: [nfse06, nfse05],
+    image: nfse01,
+    gallery: [nfse01, nfse02],
   },
   {
     slug: 'reservaquadra',
