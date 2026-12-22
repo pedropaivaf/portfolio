@@ -93,7 +93,10 @@ export const cases: Project[] = [
       'Recado importante misturado com conversa pessoal e arquivo indo por e-mail ou pen drive.',
     after:
       'Um chat interno que roda na rede do escritório: mensagens, envio de arquivos e histórico guardado, sem depender de serviço de fora.',
-    facts: ['Criado para um escritório de contabilidade', 'Funciona na rede local, sem servidor externo'],
+    facts: [
+      'Usado em mais de 30 computadores de um escritório de contabilidade',
+      'Funciona na rede local, sem servidor externo',
+    ],
     result: undefined,
     ctaMessage: 'Olá Pedro! Quero um sistema de comunicação interna para a minha equipe.',
     status: 'ativo',
