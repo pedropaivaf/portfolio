@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TextPage from '../components/TextPage.astro';
+import Contact from '../components/Contact.astro';
+import { EMAIL, GITHUB, INSTAGRAM, LINKEDIN, WA_DEFAULT, WHATSAPP_LABEL } from '../data/site';
+---
+
+<BaseLayout
+  title="Contato | Pedro Paiva"
+  description="Fale com Pedro Paiva, desenvolvedor em Juiz de Fora, pelo WhatsApp ou por email. Resposta em até 24 horas e orçamento sem compromisso."
+  pageType="ContactPage"
+>
+  <TextPage>
+    <h1>Contato</h1>
+    <p>
+      WhatsApp: <a href={WA_DEFAULT} target="_blank" rel="noopener">{WHATSAPP_LABEL}</a><br />
+      Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </p>
+    <p>
+      Atendo de Juiz de Fora, MG, e qualquer outra cidade pelo WhatsApp e por videochamada. Também estou no
+      <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>, no
+      <a href={GITHUB} target="_blank" rel="noopener">GitHub</a> e no
+      <a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a>.
+    </p>
+  </TextPage>
+  <Contact />
+</BaseLayout>

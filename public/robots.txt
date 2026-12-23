@@ -1,0 +1,6 @@
+# Pode aparecer em buscas e em respostas de IA. Não pode ser usado para treinar modelos.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://pedropaivaf.dev/sitemap.xml

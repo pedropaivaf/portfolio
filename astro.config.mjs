@@ -5,7 +5,7 @@ import icon from 'astro-icon';
 export default defineConfig({
   // Mantém os espaços entre texto e links como estavam no Astro 5.
   compressHTML: true,
-  site: 'https://pedropaivaferreira.com',
+  site: 'https://pedropaivaf.dev',
   vite: {
     plugins: [tailwindcss()],
   },

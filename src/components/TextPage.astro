@@ -1,0 +1,67 @@
+---
+// Página de texto corrido (sobre, contato, termos, privacidade).
+---
+
+<article class="container-page text-page">
+  <slot />
+</article>
+
+<style is:global>
+  .text-page {
+    padding-top: clamp(7rem, 14vw, 10rem);
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .text-page > * {
+    max-width: 40rem;
+  }
+
+  .text-page h1 {
+    max-width: none;
+    margin-bottom: 1.75rem;
+    font-size: clamp(2.5rem, 6.2vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .text-page h2 {
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .text-page :is(p, ul) + p {
+    margin-top: 1rem;
+  }
+
+  .text-page ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  .text-page li + li {
+    margin-top: 0.6rem;
+  }
+
+  .text-page li::marker {
+    color: var(--brand);
+  }
+
+  .text-page :is(p, li) a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    transition: color var(--dur-1) ease;
+  }
+
+  .text-page :is(p, li) a:hover {
+    color: var(--brand);
+  }
+</style>

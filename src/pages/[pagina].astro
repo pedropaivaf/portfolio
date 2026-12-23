@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TextPage from '../components/TextPage.astro';
+import { textos } from '../data/textos';
+
+export const getStaticPaths = () =>
+  textos.map((texto) => ({ params: { pagina: texto.slug }, props: { texto } }));
+
+const { slug, titulo, descricao, Content } = Astro.props.texto;
+---
+
+<BaseLayout
+  title={`${titulo} | Pedro Paiva`}
+  description={descricao}
+  pageType={slug === 'sobre' ? 'AboutPage' : 'WebPage'}
+>
+  <TextPage>
+    <Content />
+  </TextPage>
+</BaseLayout>

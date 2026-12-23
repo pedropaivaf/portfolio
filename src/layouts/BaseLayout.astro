@@ -6,16 +6,28 @@ import Lightbox from '../components/Lightbox.astro';
 import { translations } from '../i18n/translations';
 import { Icon } from 'astro-icon/components';
 import { WA_DEFAULT } from '../data/site';
+import { pageGraph, type PageType } from '../data/schema';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Tipo da página nos dados estruturados. */
+  pageType?: PageType;
 }
 
 const {
   title = 'Pedro Paiva | Sistemas sob medida que tiram o trabalho repetitivo do seu negócio',
   description = 'Desenvolvedor em Juiz de Fora. Crio sistemas sob medida para automatizar tarefas, controlar o negócio e receber reservas e pagamentos. Orçamento sem compromisso pelo WhatsApp.',
+  pageType = 'WebPage',
 } = Astro.props;
+
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+// Cada página tem uma versão em Markdown: / -> /index.md, /sobre/ -> /sobre.md
+const markdownUrl = path === '/' ? '/index.md' : `${path.replace(/\/$/, '')}.md`;
+const schemaJson = JSON.stringify(
+  pageGraph({ site: Astro.site!, url: canonical, title, description, pageType }),
+).replace(/</g, '\\u003c');
 
 const i18nJson = JSON.stringify(translations);
 ---
@@ -26,6 +38,8 @@ const i18nJson = JSON.stringify(translations);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="text/markdown" href={markdownUrl} />
     <meta name="theme-color" content="#f3f5f1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -38,8 +52,10 @@ const i18nJson = JSON.stringify(translations);
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
+    <script is:inline type="application/ld+json" set:html={schemaJson}></script>
 
     <!-- Theme restore script before render to avoid FOUC -->
     <script is:inline>
@@ -127,10 +143,13 @@ const i18nJson = JSON.stringify(translations);
           if (key && dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
         });
 
-        const t = dict['doc.title'];
-        if (t) document.title = t;
-        const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-        if (meta && dict['doc.description']) meta.content = dict['doc.description'];
+        // Só com seletor de idioma: sem ele, título e descrição são os de cada página.
+        if (document.querySelector('[data-lang-switch]')) {
+          const t = dict['doc.title'];
+          if (t) document.title = t;
+          const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+          if (meta && dict['doc.description']) meta.content = dict['doc.description'];
+        }
 
         document.querySelectorAll<HTMLButtonElement>('[data-lang-switch] [data-lang]').forEach((btn) => {
           btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');

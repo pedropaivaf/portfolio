@@ -1,14 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { EMAIL, WHATSAPP_NUMBER } from '../data/site';
-
-const needs = [
-  'Automatizar uma tarefa repetitiva',
-  'Sistema para controlar meu negócio',
-  'Agendamento ou reservas online',
-  'Site para a minha empresa',
-  'Ainda não sei, quero conversar',
-];
+import { EMAIL, WHATSAPP_NUMBER, needs } from '../data/site';
 ---
 
 <section id="contato" class="contact">
@@ -21,13 +13,20 @@ const needs = [
       </p>
     </header>
 
-    <form class="brief" data-brief data-number={WHATSAPP_NUMBER}>
+    <!-- toolname e tooldescription: WebMCP, deixa um assistente de IA preencher o formulário para a pessoa -->
+    <form
+      class="brief"
+      data-brief
+      data-number={WHATSAPP_NUMBER}
+      toolname="montar_mensagem_whatsapp"
+      tooldescription="Monta uma mensagem para pedir um orçamento sem compromisso ao Pedro Paiva e abre o WhatsApp com ela pronta. Quem envia é a pessoa."
+    >
       <fieldset class="brief-needs">
         <legend>O que você precisa?</legend>
         <div class="pills">
           {needs.map((n, i) => (
             <label class="pill">
-              <input type="radio" name="need" value={n} checked={i === 0} />
+              <input type="radio" name="need" value={n} checked={i === 0} toolparamdescription="O que a pessoa precisa" />
               <span>{n}</span>
             </label>
           ))}
@@ -39,6 +38,7 @@ const needs = [
         <textarea
           name="today"
           rows="3"
+          toolparamdescription="Como a pessoa faz essa tarefa hoje, em poucas palavras (opcional)"
           placeholder="Ex.: anoto as vendas num caderno e fecho o caixa na planilha no fim do dia."></textarea>
       </label>
 
@@ -251,5 +251,13 @@ const needs = [
     if (today) lines.push(`Hoje eu faço assim: ${today}`);
     const url = `https://wa.me/${form.dataset.number}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener');
+
+    // WebMCP: quando um assistente preencheu o formulário, devolve o que aconteceu.
+    const ai = e as SubmitEvent & { agentInvoked?: boolean; respondWith?: (r: Promise<unknown>) => void };
+    if (ai.agentInvoked) {
+      ai.respondWith?.(
+        Promise.resolve(`Mensagem pronta no WhatsApp. Falta a pessoa tocar em enviar. Link: ${url}`),
+      );
+    }
   });
 </script>
