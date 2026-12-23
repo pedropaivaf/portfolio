@@ -1,7 +1,8 @@
 # A Hostinger usa LiteSpeed: não use aspas escapadas (\") nem AddCharset, que aqui não funcionam.
+AddDefaultCharset utf-8
+
 <IfModule mod_mime.c>
   AddType "text/markdown; charset=utf-8" .md
-  AddType "text/plain; charset=utf-8" .txt
 </IfModule>
 
 # Agentes de IA que pedem Markdown recebem a versão em texto da mesma página.
