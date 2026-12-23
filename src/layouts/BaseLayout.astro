@@ -24,7 +24,7 @@ const {
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 // Cada página tem uma versão em Markdown: / -> /index.md, /sobre/ -> /sobre.md
-const markdownUrl = path === '/' ? '/index.md' : `${path.replace(/\/$/, '')}.md`;
+const markdownUrl = new URL(path === '/' ? '/index.md' : `${path.replace(/\/$/, '')}.md`, Astro.site).href;
 const schemaJson = JSON.stringify(
   pageGraph({ site: Astro.site!, url: canonical, title, description, pageType }),
 ).replace(/</g, '\\u003c');
@@ -40,6 +40,8 @@ const i18nJson = JSON.stringify(translations);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="text/markdown" href={markdownUrl} />
+    {/* WebMCP: ferramentas só de leitura para assistentes de IA no navegador */}
+    <script is:inline type="module" src="/agent-tools.js"></script>
     <meta name="theme-color" content="#f3f5f1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />

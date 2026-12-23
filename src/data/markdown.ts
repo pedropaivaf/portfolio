@@ -3,6 +3,8 @@ import { steps } from './process';
 import { cases, otherProjects } from './projects';
 import { EMAIL, GITHUB, INSTAGRAM, LINKEDIN, WA_DEFAULT, WHATSAPP_LABEL } from './site';
 
+const SITE = import.meta.env.SITE.replace(/\/$/, '');
+
 export const SUMMARY =
   'Pedro Paiva Ferreira é desenvolvedor em Juiz de Fora, MG. Cria sistemas sob medida que tiram o trabalho repetitivo da rotina de negócios e atende todo o Brasil pelo WhatsApp e por videochamada.';
 
@@ -48,6 +50,13 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 ## Contato
 
 ${contactList}
+
+## Páginas do site
+
+- [Sobre](${SITE}/sobre/): quem é Pedro Paiva e sua experiência.
+- [Contato](${SITE}/contato/): canais de contato e orçamento.
+- [Termos de uso](${SITE}/termos/): uso do site e contratação.
+- [Privacidade](${SITE}/privacidade/): informações sobre dados e mensagens.
 `;
 
 export const contatoMarkdown = () => `# Contato

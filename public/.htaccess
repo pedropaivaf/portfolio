@@ -15,11 +15,11 @@ AddDefaultCharset utf-8
 </IfModule>
 
 <IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/(index\.(html|md))?$" INICIO
   <FilesMatch "\.(html|md)$">
     Header merge Vary Accept
-  </FilesMatch>
-  <FilesMatch "\.html$">
-    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap"
+    Header set Link "<https://pedropaivaf.dev/llms.txt>; rel=describedby, <https://pedropaivaf.dev/sitemap.xml>; rel=sitemap"
+    Header set Link "<https://pedropaivaf.dev/llms.txt>; rel=describedby, <https://pedropaivaf.dev/index.md>; rel=alternate" env=INICIO
   </FilesMatch>
   <FilesMatch "^server-card\.json$">
     Header set Access-Control-Allow-Origin "*"

@@ -28,6 +28,21 @@ export function pageGraph({ site, url, title, description, pageType }: PageInfo)
   const sameAs = [LINKEDIN, GITHUB, INSTAGRAM];
   const telephone = `+${WHATSAPP_NUMBER}`;
   const isHome = url === abs('/');
+  // Na página inicial, o site também declara as páginas institucionais.
+  const partOf = { isPartOf: { '@id': websiteId } };
+  const innerPages = [
+    { '@type': 'AboutPage', path: '/sobre/', name: 'Sobre | Pedro Paiva', mainEntity: { '@id': personId } },
+    { '@type': 'ContactPage', path: '/contato/', name: 'Contato | Pedro Paiva', about: { '@id': businessId } },
+    { '@type': 'WebPage', path: '/termos/', name: 'Termos de uso | Pedro Paiva' },
+    { '@type': 'WebPage', path: '/privacidade/', name: 'Privacidade | Pedro Paiva' },
+  ].map(({ '@type': type, path, name, ...rest }) => ({
+    '@type': type,
+    '@id': `${abs(path)}#pagina`,
+    url: abs(path),
+    name,
+    ...rest,
+    ...partOf,
+  }));
 
   return {
     '@context': 'https://schema.org',
@@ -92,7 +107,9 @@ export function pageGraph({ site, url, title, description, pageType }: PageInfo)
         inLanguage: 'pt-BR',
         isPartOf: { '@id': websiteId },
         about: { '@id': businessId },
+        ...(isHome ? { hasPart: innerPages.map((p) => ({ '@id': p['@id'] })) } : {}),
       },
+      ...(isHome ? innerPages : []),
       // As dúvidas só entram na página em que aparecem.
       ...(isHome
         ? [
