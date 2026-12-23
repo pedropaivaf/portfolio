@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "dev.pedropaivaf/portfolio",
+  "version": "1.0.0",
+  "title": "Pedro Paiva: sistemas sob medida",
+  "description": "Consulta os sistemas feitos por Pedro Paiva, como contratar e monta a mensagem de WhatsApp.",
+  "websiteUrl": "https://pedropaivaf.dev/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pedropaivaf.dev/mcp.php",
+      "supportedProtocolVersions": ["2025-11-25", "2025-06-18"]
+    }
+  ],
+  "serverInfo": { "name": "pedropaivaf.dev", "version": "1.0.0" },
+  "transport": { "type": "streamable-http", "endpoint": "https://pedropaivaf.dev/mcp.php" },
+  "capabilities": { "tools": {} }
+}

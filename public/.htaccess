@@ -1,6 +1,7 @@
+# A Hostinger usa LiteSpeed: não use aspas escapadas (\") nem AddCharset, que aqui não funcionam.
 <IfModule mod_mime.c>
-  AddType text/markdown .md
-  AddCharset utf-8 .md .txt .json .xml
+  AddType "text/markdown; charset=utf-8" .md
+  AddType "text/plain; charset=utf-8" .txt
 </IfModule>
 
 # Agentes de IA que pedem Markdown recebem a versão em texto da mesma página.
@@ -14,9 +15,12 @@
 
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|md)$">
-    Header append Vary Accept
+    Header merge Vary Accept
   </FilesMatch>
   <FilesMatch "\.html$">
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header set Link "</llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap"
+  </FilesMatch>
+  <FilesMatch "^server-card\.json$">
+    Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
 </IfModule>

@@ -71,7 +71,7 @@ Added to Home Screen on an iPhone = real app icon, dark-slate status bar, `Pedro
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Framework | **Astro 5.18** | Zero-JS by default; islands only where needed. |
+| Framework | **Astro 7.5** | Zero-JS by default; islands only where needed. |
 | Language | **TypeScript 5.6** | Type-checked components and data layer. |
 | Styling | **Tailwind CSS v4** + CSS variables | Design tokens live in `global.css`, utilities stay ergonomic. |
 | Icons | `astro-icon` + Lucide + Simple Icons | Tree-shaken SVG sprites. |
